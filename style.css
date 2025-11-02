@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.left-panel,
+.right-panel {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fafafa;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.dropzone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.dropzone:hover {
+    background: rgba(240, 240, 240, 0.95);
+}
+
+.dropzone.dragover {
+    background: rgba(200, 230, 255, 0.95);
+    border: 2px dashed #4CAF50;
+}
+
+.dropzone.hidden {
+    display: none;
+}
+
+.dropzone p {
+    color: #666;
+    font-size: 16px;
+    text-align: center;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.controls label {
+    font-weight: 600;
+    color: #333;
+}
+
+.controls select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.controls button {
+    flex: 1;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: #4CAF50;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.controls button:hover:not(:disabled) {
+    background: #45a049;
+}
+
+.controls button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.controls button.clear-btn {
+    background: #f44336;
+}
+
+.controls button.clear-btn:hover:not(:disabled) {
+    background: #da190b;
+}
+
+.controls button.clear-image-btn {
+    background: #ff9800;
+    width: 100%;
+}
+
+.controls button.clear-image-btn:hover:not(:disabled) {
+    background: #e68900;
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.results label {
+    font-weight: 600;
+    color: #333;
+}
+
+.results textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+    background: #fafafa;
+}
+
+#status {
+    text-align: center;
+    margin-top: 20px;
+    padding: 12px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    color: #666;
+    font-size: 14px;
+}
+
+#status.loading {
+    background: #fff3cd;
+    color: #856404;
+}
+
+#status.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+#status.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+}

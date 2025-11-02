@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGPU YOLO Object Detection</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%234CAF50'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-weight='bold'>Y</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>WebGPU YOLO Object Detection</h1>
+
+    <div class="container">
+        <div class="left-panel">
+            <div class="image-container">
+                <canvas id="inputCanvas" width="640" height="640"></canvas>
+                <div id="dropzone" class="dropzone">
+                    <p>Double-click or drag & drop an image here</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <label for="objectType">Object Type:</label>
+                <select id="objectType">
+                    <option value="all">All Objects</option>
+                    <option value="person">People</option>
+                    <option value="car">Cars</option>
+                    <option value="bird">Birds</option>
+                    <option value="dog">Dogs</option>
+                    <option value="cat">Cats</option>
+                </select>
+
+                <div class="button-group">
+                    <button id="processBtn" disabled>Process Image</button>
+                    <button id="clearBtn" class="clear-btn" disabled>Clear Results</button>
+                </div>
+
+                <button id="clearImageBtn" class="clear-image-btn" disabled>Clear Image</button>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="image-container">
+                <canvas id="outputCanvas" width="640" height="640"></canvas>
+            </div>
+
+            <div class="results">
+                <label for="resultsText">Detection Results:</label>
+                <textarea id="resultsText" readonly placeholder="Results will appear here..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div id="status">Ready. Please upload an image.</div>
+
+    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.23.0/ort.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
